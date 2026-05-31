@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C语言基础 综合测评卷</title>
+    <style>
+        :root {
+            --bg-color: #f4f5f3;
+            --card-bg: #ffffff;
+            --primary-color: #8b998a;
+            --primary-hover: #728071;
+            --text-main: #333333;
+            --text-sub: #666666;
+            --border-color: #e0e0e0;
+            --correct-color: #8bb18d;
+            --wrong-color: #d18a8a;
+            --code-bg: #f8f9f8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            color: var(--text-main);
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+
+        .header p {
+            color: var(--text-sub);
+            font-size: 14px;
+        }
+
+        .section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+        }
+
+        h2 {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--primary-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .question:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .q-title {
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            padding: 12px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: "Courier New", Courier, monospace;
+            font-size: 14px;
+            border: 1px solid #eeeeee;
+            color: #444;
+        }
+
+        .options label {
+            display: block;
+            margin-bottom: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--text-sub);
+            transition: color 0.2s;
+        }
+
+        .options label:hover {
+            color: var(--primary-color);
+        }
+
+        input[type="radio"] {
+            margin-right: 8px;
+            accent-color: var(--primary-color);
+        }
+
+        input[type="text"] {
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 6px 10px;
+            font-family: "Courier New", Courier, monospace;
+            outline: none;
+            transition: border 0.3s;
+            width: 200px;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--primary-color);
+        }
+
+        button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            transition: background 0.3s, transform 0.1s;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        button:hover {
+            background-color: var(--primary-hover);
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .result-box {
+            display: none;
+            text-align: center;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 40px 30px;
+            margin-top: 30px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+        }
+
+        .score-display {
+            font-size: 48px;
+            font-weight: 300;
+            color: var(--primary-color);
+            margin: 10px 0;
+        }
+
+        .explanation {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background-color: #fcfcfc;
+            border-left: 3px solid var(--primary-color);
+            border-radius: 0 6px 6px 0;
+            font-size: 13.5px;
+            color: var(--text-sub);
+        }
+
+        .correct-text { color: var(--correct-color); font-weight: bold; }
+        .wrong-text { color: var(--wrong-color); font-weight: bold; }
+        
+        .code-input {
+            width: 120px !important;
+            margin: 0 5px;
+            background-color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>C语言基础综合测评卷</h1>
+        <p>满分 100 分 · 检验模块学习成果</p>
+    </div>
+
+    <form id="examForm">
+        <div class="section">
+            <h2>一、单项选择题（每题 5 分，共 25 分）</h2>
+            
+            <div class="question" id="q1-container">
+                <div class="q-title">1. 以下合法的C语言用户标识符是？</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="A"> A. 3a</label>
+                    <label><input type="radio" name="q1" value="B"> B. int</label>
+                    <label><input type="radio" name="q1" value="C"> C. _box</label>
+                    <label><input type="radio" name="q1" value="D"> D. a-b</label>
+                </div>
+                <div class="explanation" id="exp-q1">
+                    <strong>解析：</strong>正确答案是 C。C语言标识符只能由字母、数字和下划线组成，且不能以数字开头。A以数字开头，B是关键字，D包含了非法字符'-'。
+                </div>
+            </div>
+
+            <div class="question" id="q2-container">
+                <div class="q-title">2. 若有定义 <code>int a=1, b=2, c=3;</code>，则逗号表达式 <code>(a++, b++, ++c)</code> 的值是？</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="A"> A. 1</label>
+                    <label><input type="radio" name="q2" value="B"> B. 2</label>
+                    <label><input type="radio" name="q2" value="C"> C. 3</label>
+                    <label><input type="radio" name="q2" value="D"> D. 4</label>
+                </div>
+                <div class="explanation" id="exp-q2">
+                    <strong>解析：</strong>正确答案是 D。逗号表达式的运算顺序是从左到右，整个表达式的值是最后一个表达式的值。前两个使得a=2, b=3，最后一个表达式 <code>++c</code> 会先让c自增变为4，因此整个逗号表达式的值为4。
+                </div>
+            </div>
+
+            <div class="question" id="q3-container">
+                <div class="q-title">3. 设有定义 <code>int x=1, y=2, z=3;</code> 则以下语句执行后 <code>x</code> 的值为？<br>
+                <code>if (x > y) x = y;</code><br>
+                <code>if (x < z) x = z;</code>
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="A"> A. 1</label>
+                    <label><input type="radio" name="q3" value="B"> B. 2</label>
+                    <label><input type="radio" name="q3" value="C"> C. 3</label>
+                    <label><input type="radio" name="q3" value="D"> D. 4</label>
+                </div>
+                <div class="explanation" id="exp-q3">
+                    <strong>解析：</strong>正确答案是 C。这是分支结构的经典顺序执行考查。第一句 <code>1 > 2</code> 为假，不执行 <code>x=y</code>，所以x还是1。第二句 <code>1 < 3</code> 为真，执行 <code>x=z</code>，此时x被赋值为3。
+                </div>
+            </div>
+
+            <div class="question" id="q4-container">
+                <div class="q-title">4. 以下程序的输出结果是？<br>
+<pre><code>int a = 2; 
+switch(a) { 
+    case 1: printf("1"); 
+    case 2: printf("2"); 
+    case 3: printf("3"); 
+    default: printf("4"); 
+}</code></pre>
+                </div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="A"> A. 2</label>
+                    <label><input type="radio" name="q4" value="B"> B. 23</label>
+                    <label><input type="radio" name="q4" value="C"> C. 234</label>
+                    <label><input type="radio" name="q4" value="D"> D. 4</label>
+                </div>
+                <div class="explanation" id="exp-q4">
+                    <strong>解析：</strong>正确答案是 C。考查 `switch` 分支的 "穿透" (fallthrough) 特性。匹配到 `case 2` 后输出 "2"，因为没有 `break` 语句，程序会继续向下执行所有后续语句，输出 "3" 和 "4"。
+                </div>
+            </div>
+
+            <div class="question" id="q5-container">
+                <div class="q-title">5. 关于格式化输入函数 <code>scanf</code>，假设已声明 <code>int n;</code>，下列写法正确的是？</div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="A"> A. scanf("%d", n);</label>
+                    <label><input type="radio" name="q5" value="B"> B. scanf("%d", &n);</label>
+                    <label><input type="radio" name="q5" value="C"> C. scanf("%f", &n);</label>
+                    <label><input type="radio" name="q5" value="D"> D. scanf("%d\n", &n);</label>
+                </div>
+                <div class="explanation" id="exp-q5">
+                    <strong>解析：</strong>正确答案是 B。`scanf` 需要变量的内存地址才能将输入的数据存入，因此必须使用取地址符符 `&`。C选项格式符不匹配整数，D选项中的 `\n` 会导致输入时需要额外输入非空白字符才能结束。
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>二、基础填空题（每题 5 分，共 20 分）</h2>
+            
+            <div class="question" id="f1-container">
+                <div class="q-title">1. 表达式 <code>5 / 2 + 2.5</code> 的值是 <input type="text" id="f1" placeholder="填写数值"> 。</div>
+                <div class="explanation" id="exp-f1">
+                    <strong>解析：</strong>正确答案是 4.5。考查算术运算的数据类型转换。`5 / 2` 是整数除法，结果截断为 `2`。随后发生隐式类型转换，`2 + 2.5` 变为浮点运算，结果为 `4.5`。
+                </div>
+            </div>
+
+            <div class="question" id="f2-container">
+                <div class="q-title">2. 若 <code>int a = 5;</code>，则执行复合赋值表达式 <code>a += a *= a;</code> 后，<code>a</code> 的值是 <input type="text" id="f2" placeholder="填写数值"> 。</div>
+                <div class="explanation" id="exp-f2">
+                    <strong>解析：</strong>正确答案是 50。赋值运算符的结合性是从右向左。先计算 `a *= a`（等价于 `a = a * a`），此时 `a` 变为 25。接着计算 `a += a`（等价于 `a = a + a`，此时 a 是 25），所以 `25 + 25 = 50`。
+                </div>
+            </div>
+
+            <div class="question" id="f3-container">
+                <div class="q-title">3. 在C语言中，逻辑或 <code>||</code> 具有短路特性。若有 <code>int a = 1, b = 0;</code>，执行 <code>(a = 2) || (b = 3);</code> 后，<code>b</code> 的值是 <input type="text" id="f3" placeholder="填写数值"> 。</div>
+                <div class="explanation" id="exp-f3">
+                    <strong>解析：</strong>正确答案是 0。`a = 2` 是赋值表达式，返回值为 2（非零即真）。由于 `||` 左侧已为真，整个逻辑表达式已定为真，右侧的 `(b = 3)` 被短路（不执行）。因此 `b` 保持原值 0。
+                </div>
+            </div>
+
+            <div class="question" id="f4-container">
+                <div class="q-title">4. 按位与运算表达式 <code>11 & 3</code> 的十进制结果是 <input type="text" id="f4" placeholder="填写数值"> 。</div>
+                <div class="explanation" id="exp-f4">
+                    <strong>解析：</strong>正确答案是 3。11的二进制是 `1011`，3的二进制是 `0011`。按位进行与(`&`)运算：对应位都为1才为1。`1011 & 0011 = 0011`，转换回十进制就是 3。
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>三、程序阅读题（写出输出结果，每题 7 分，共 21 分）</h2>
+            
+            <div class="question" id="r1-container">
+                <div class="q-title">1. 分析以下循环控制程序的输出结果：</div>
+<pre><code>int i, sum = 0;
+for(i = 1; i <= 5; i++) {
+    if(i % 2 == 0) continue;
+    sum += i;
+}
+printf("%d", sum);</code></pre>
+                <div class="q-title">输出结果：<input type="text" id="r1"></div>
+                <div class="explanation" id="exp-r1">
+                    <strong>解析：</strong>正确答案是 9。`continue` 会跳过本次循环。当 `i` 为偶数 (2, 4) 时跳过累加，当 `i` 为奇数 (1, 3, 5) 时执行 `sum += i`。结果为 `1 + 3 + 5 = 9`。
+                </div>
+            </div>
+
+            <div class="question" id="r2-container">
+                <div class="q-title">2. 分析以下分支结构程序的输出结果：</div>
+<pre><code>int a = 10, b = 20;
+if(a = 5) {
+    b = 15;
+}
+printf("%d %d", a, b);</code></pre>
+                <div class="q-title">输出结果（中间用空格隔开）：<input type="text" id="r2"></div>
+                <div class="explanation" id="exp-r2">
+                    <strong>解析：</strong>正确答案是 "5 15"（或 5 15）。这是最经典的易错题：`if(a = 5)` 是赋值语句（`=`）而非判断相等（`==`）。赋值后表达式返回值为 5，非零即真，因此 if 块内部被执行，`b` 被赋值为 15。最终 a 是 5，b 是 15。
+                </div>
+            </div>
+
+            <div class="question" id="r3-container">
+                <div class="q-title">3. 分析以下多重控制流程的输出结果：</div>
+<pre><code>int i = 0;
+while(i < 3) {
+    switch(i) {
+        case 0: printf("A"); break;
+        case 1: printf("B");
+        case 2: printf("C"); break;
+    }
+    i++;
+}</code></pre>
+                <div class="q-title">输出结果：<input type="text" id="r3"></div>
+                <div class="explanation" id="exp-r3">
+                    <strong>解析：</strong>正确答案是 ABCC。i=0时，匹配case 0，输出A，然后break出switch。i=1时，匹配case 1，输出B，但没有break，穿透到case 2输出C。i=2时，匹配case 2，输出C。连起来为ABCC。
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>四、程序填空题（阅读逻辑并填全代码，每空 8.5 分，共 34 分）</h2>
+            
+            <div class="question" id="p1-container">
+                <div class="q-title">1. 以下程序用于输出 100 以内的所有素数（只能被1和自身整除的大于1的自然数）。请完善嵌套循环控制逻辑。</div>
+<pre><code>#include &lt;stdio.h&gt;
+int main() {
+    int i, j;
+    for(i = 2; i <= 100; i++) {
+        for(j = 2; j <= i / 2; j++) {
+            if( <input type="text" class="code-input" id="p1_1" placeholder="填空 1"> ) break;
+        }
+        if( <input type="text" class="code-input" id="p1_2" placeholder="填空 2"> ) {
+            printf("%d ", i);
+        }
+    }
+    return 0;
+}</code></pre>
+                <div class="explanation" id="exp-p1">
+                    <strong>解析：</strong><br>
+                    空1: `i % j == 0`。尝试用 j 从 2 开始整除 i，如果能整除，说明不是素数，直接 `break` 退出内层循环。<br>
+                    空2: `j > i / 2`。如果内层循环是正常结束（没有触发break），意味着 j 一直累加到了超界，说明没找到因子，此时证明 i 是素数。
+                </div>
+            </div>
+
+            <div class="question" id="p2-container">
+                <div class="q-title">2. 利用“辗转相除法”计算两个正整数的最大公约数。</div>
+<pre><code>#include &lt;stdio.h&gt;
+int main() {
+    int a, b, r;
+    scanf("%d %d", &a, &b);
+    while( <input type="text" class="code-input" id="p2_1" placeholder="填空 3"> ) {
+        r = a % b;
+        a = b;
+        <input type="text" class="code-input" id="p2_2" placeholder="填空 4"> ;
+    }
+    printf("最大公约数是: %d\n", a);
+    return 0;
+}</code></pre>
+                <div class="explanation" id="exp-p2">
+                    <strong>解析：</strong><br>
+                    空3: `b != 0` 或 `b`。辗转相除法的循环条件是除数不为0。<br>
+                    空4: `b = r`。每轮运算后，原来的除数变为被除数(a = b)，原来的余数变为除数(b = r)，以此类推直到余数为0。
+                </div>
+            </div>
+        </div>
+
+        <button type="button" onclick="submitExam()">提交试卷并评分</button>
+
+        <div class="result-box" id="resultBox">
+            <h2>测评完成</h2>
+            <div class="score-display" id="finalScore">0</div>
+            <p id="scoreMessage" style="color: var(--text-sub); margin-bottom: 20px;"></p>
+            <p>详细解析已在对应题目下方展开，标记红色的为做错或未填项，请查漏补缺。</p>
+        </div>
+    </form>
+</div>
+
+<script>
+    // 定义正确答案规则
+    const answerKeys = {
+        q1: ['C'], q2: ['D'], q3: ['C'], q4: ['C'], q5: ['B'],
+        f1: ['4.5'], f2: ['50'], f3: ['0'], f4: ['3'],
+        r1: ['9'], r2: ['5 15', '5,15', '5  15'], r3: ['ABCC', 'abcc'],
+        p1_1: ['i%j==0', 'i % j == 0', '!(i%j)', 'i%j == 0', 'i % j==0'],
+        p1_2: ['j>i/2', 'j > i / 2', 'j > i/2', 'j >= i/2+1'],
+        p2_1: ['b!=0', 'b != 0', 'b', 'b>0', 'b > 0'],
+        p2_2: ['b=r', 'b = r', 'b= r']
+    };
+
+    // 题目分值映射
+    const scores = {
+        q1: 5, q2: 5, q3: 5, q4: 5, q5: 5,
+        f1: 5, f2: 5, f3: 5, f4: 5,
+        r1: 7, r2: 7, r3: 7,
+        p1_1: 8.5, p1_2: 8.5, p2_1: 8.5, p2_2: 8.5
+    };
+
+    // 辅助格式化函数，移除代码中的所有空格以便进行容错比对
+    function normalizeCode(str) {
+        return str ? str.replace(/\s+/g, '').toLowerCase() : '';
+    }
+
+    function checkAnswer(id, type) {
+        let isCorrect = false;
+        let userAnswer = '';
+        
+        if (type === 'radio') {
+            const el = document.querySelector(`input[name="${id}"]:checked`);
+            if (el) {
+                userAnswer = el.value;
+                if (answerKeys[id].includes(userAnswer)) isCorrect = true;
+            }
+        } else if (type === 'text' || type === 'code') {
+            const el = document.getElementById(id);
+            if (el) {
+                userAnswer = el.value.trim();
+                
+                if (type === 'code') {
+                    const normUser = normalizeCode(userAnswer);
+                    isCorrect = answerKeys[id].some(ans => normalizeCode(ans) === normUser);
+                } else {
+                    // 普通填空，不区分大小写
+                    isCorrect = answerKeys[id].some(ans => ans.toLowerCase() === userAnswer.toLowerCase());
+                }
+            }
+        }
+        
+        return isCorrect;
+    }
+
+    function markStatus(containerId, isCorrect, isSubPart = false) {
+        const container = document.getElementById(containerId);
+        if (!container && !isSubPart) return;
+        
+        if (!isSubPart) {
+            const exp = document.getElementById(`exp-${containerId.split('-')[0]}`);
+            if (exp) {
+                exp.style.display = 'block';
+                const statusHtml = isCorrect 
+                    ? `<span class="correct-text">【回答正确】</span> ` 
+                    : `<span class="wrong-text">【回答错误】</span> `;
+                exp.innerHTML = statusHtml + exp.innerHTML;
+            }
+        }
+    }
+
+    function submitExam() {
+        let totalScore = 0;
+        
+        // 1. 批改选择题
+        for (let i = 1; i <= 5; i++) {
+            let id = `q${i}`;
+            let correct = checkAnswer(id, 'radio');
+            if (correct) totalScore += scores[id];
+            markStatus(`${id}-container`, correct);
+        }
+
+        // 2. 批改填空题
+        for (let i = 1; i <= 4; i++) {
+            let id = `f${i}`;
+            let correct = checkAnswer(id, 'text');
+            if (correct) totalScore += scores[id];
+            
+            // 改变输入框颜色暗示结果
+            document.getElementById(id).style.borderColor = correct ? 'var(--correct-color)' : 'var(--wrong-color)';
+            document.getElementById(id).style.color = correct ? 'var(--correct-color)' : 'var(--wrong-color)';
+            
+            markStatus(`${id}-container`, correct);
+        }
+
+        // 3. 批改程序阅读
+        for (let i = 1; i <= 3; i++) {
+            let id = `r${i}`;
+            let correct = checkAnswer(id, 'text');
+            if (correct) totalScore += scores[id];
+            
+            document.getElementById(id).style.borderColor = correct ? 'var(--correct-color)' : 'var(--wrong-color)';
+            document.getElementById(id).style.color = correct ? 'var(--correct-color)' : 'var(--wrong-color)';
+            
+            markStatus(`${id}-container`, correct);
+        }
+
+        // 4. 批改程序填空
+        // 程序填空 1
+        let p1_1_ok = checkAnswer('p1_1', 'code');
+        let p1_2_ok = checkAnswer('p1_2', 'code');
+        if (p1_1_ok) totalScore += scores.p1_1;
+        if (p1_2_ok) totalScore += scores.p1_2;
+        document.getElementById('p1_1').style.borderColor = p1_1_ok ? 'var(--correct-color)' : 'var(--wrong-color)';
+        document.getElementById('p1_2').style.borderColor = p1_2_ok ? 'var(--correct-color)' : 'var(--wrong-color)';
+        markStatus(`p1-container`, (p1_1_ok && p1_2_ok)); // 只要错了就标红解析框
+
+        // 程序填空 2
+        let p2_1_ok = checkAnswer('p2_1', 'code');
+        let p2_2_ok = checkAnswer('p2_2', 'code');
+        if (p2_1_ok) totalScore += scores.p2_1;
+        if (p2_2_ok) totalScore += scores.p2_2;
+        document.getElementById('p2_1').style.borderColor = p2_1_ok ? 'var(--correct-color)' : 'var(--wrong-color)';
+        document.getElementById('p2_2').style.borderColor = p2_2_ok ? 'var(--correct-color)' : 'var(--wrong-color)';
+        markStatus(`p2-container`, (p2_1_ok && p2_2_ok));
+
+        // 5. 显示得分
+        const resultBox = document.getElementById('resultBox');
+        const scoreDisplay = document.getElementById('finalScore');
+        const scoreMessage = document.getElementById('scoreMessage');
+        
+        resultBox.style.display = 'block';
+        scoreDisplay.innerText = totalScore + " 分";
+        
+        if (totalScore === 100) {
+            scoreMessage.innerText = "完美通关！C语言的基础逻辑已深深印入你的脑海。";
+        } else if (totalScore >= 80) {
+            scoreMessage.innerText = "表现出色！对数据操作、流程控制的掌握很扎实。";
+        } else if (totalScore >= 60) {
+            scoreMessage.innerText = "成功及格！有些易错点和逻辑细节还需巩固。";
+        } else {
+            scoreMessage.innerText = "不要灰心，仔细查看下方解析，理清基本语法与逻辑。";
+        }
+
+        // 禁用提交按钮防止重复点击
+        const btn = document.querySelector('button');
+        btn.disabled = true;
+        btn.innerText = "测试已完成";
+        btn.style.backgroundColor = 'var(--text-sub)';
+        
+        // 滚动到底部
+        resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
